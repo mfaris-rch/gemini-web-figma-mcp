@@ -1,0 +1,13 @@
+# Secrets — jangan pernah commit ini
+*.env
+.env
+*token*
+figd_*
+credentials.json
+secrets/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
