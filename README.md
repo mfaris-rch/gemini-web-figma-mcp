@@ -4,9 +4,19 @@ Hubungkan **Gemini web (gemini.google.com)** ke **Figma** lewat MCP, supaya Gemi
 
 Cara ini sudah dicoba langsung 29 Nov 2026 dan **berhasil connect**: Gemini web → Cloud Mode → Figma Desktop Bridge, pairing code 6 karakter, status `Connected — Cloud: connected`.
 
-> Repo ini bukan server MCP baru. Repo ini adalah **panduan + template prompt** yang memakai server resmi yang sudah ada:
-> - Figma MCP resmi (baca saja): `https://mcp.figma.com/mcp`
-> - **figma-console-mcp** (yang dipakai di panduan ini, bisa tulis ke Figma): https://github.com/southleft/figma-console-mcp
+> Repo ini bukan server MCP baru. Repo ini adalah **panduan + template prompt** yang memakai server MCP Figma Console yang di-install lewat npm (`figma-console-mcp`, lihat `package.json`).
+> Server itu yang bisa tulis ke Figma. Figma MCP resmi (baca saja) ada di `https://mcp.figma.com/mcp`.
+
+## Cara install cepat
+
+```bash
+npm install
+npm run setup
+# atau langsung:
+npm run figma:print-path
+```
+
+Lalu import manifest yang tampil di Figma Desktop: Plugins → Development → Import plugin from manifest.
 
 ## Yang kamu butuhkan
 
@@ -42,6 +52,9 @@ Kalau cuma mau **baca** desain dari Figma web, pakai Figma MCP resmi (`https://m
 ```
 .
 ├── README.md
+├── package.json             # dependency figma-console-mcp + script setup
+├── scripts/
+│   └── setup.js             # cek Node 18+ + print manifest path
 ├── docs/
 │   └── SETUP-ID.md          # Panduan lengkap, langkah demi langkah (Bahasa Indonesia)
 ├── prompts/
@@ -74,7 +87,7 @@ Create a simple frame with a blue background
 - **Jangan pernah commit token `figd_...` ke GitHub.** Token cuma dimasukkan di Gemini web dan di Notepad lokal.
 - Kode pairing 6 karakter cuma hidup **5 menit** dan sekali pakai. Kalau expired, minta lagi ke Gemini dengan prompt yang sama.
 - Disconnect di plugin tidak menghapus connector di Gemini atau plugin di Figma. Untuk konek lagi, minta kode pairing baru saja.
-- Gemini web di repo ini **tidak** didukung resmi oleh README `southleft/figma-console-mcp` (README cuma menyebut Claude.ai, v0, Replit, Lovable). Tapi cara di atas terbukti jalan di Gemini web pada 29 Nov 2026, dengan 124 tools terdeteksi (`figma_pair_plugin`, `figma_execute`, dll).
+- Gemini web di repo ini **tidak** didukung resmi oleh dokumentasi server MCP-nya (dokumentasi itu cuma menyebut Claude.ai, v0, Replit, Lovable). Tapi cara di atas terbukti jalan di Gemini web pada 29 Nov 2026, dengan 124 tools terdeteksi (`figma_pair_plugin`, `figma_execute`, dll).
 - Draw.io MCP (`https://mcp.draw.io/mcp`) **tidak** bisa tampil inline di Gemini web — Gemini cuma bisa kasih kode Mermaid/XML-nya, lalu paste manual ke https://app.diagrams.net. Lihat catatan di `docs/SETUP-ID.md`.
 
 ## Lisensi

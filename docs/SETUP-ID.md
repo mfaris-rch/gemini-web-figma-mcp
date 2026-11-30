@@ -132,7 +132,7 @@ Frame biru harus langsung muncul di canvas Figma Desktop.
 gemini mcp add -s user -e FIGMA_ACCESS_TOKEN=figd_... 
 ```
 
-**Antigravity** — tambah JSON ke `%USERPROFILE%\.gemini\config\mcp_config.json`, dengan `"timeoutSeconds": 300` di server entry. Lihat README `southleft/figma-console-mcp` untuk contoh lengkapnya.
+**Antigravity** — tambah JSON ke `%USERPROFILE%\.gemini\config\mcp_config.json`, dengan `"timeoutSeconds": 300` di server entry. Lihat dokumentasi paket `figma-console-mcp` di npm untuk contoh lengkapnya.
 
 ## Catatan soal Draw.io
 
