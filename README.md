@@ -88,7 +88,6 @@ Create a simple frame with a blue background
 - Kode pairing 6 karakter cuma hidup **5 menit** dan sekali pakai. Kalau expired, minta lagi ke Gemini dengan prompt yang sama.
 - Disconnect di plugin tidak menghapus connector di Gemini atau plugin di Figma. Untuk konek lagi, minta kode pairing baru saja.
 - Gemini web di repo ini **tidak** didukung resmi oleh dokumentasi server MCP-nya (dokumentasi itu cuma menyebut Claude.ai, v0, Replit, Lovable). Tapi cara di atas terbukti jalan di Gemini web pada 29 Nov 2026, dengan 124 tools terdeteksi (`figma_pair_plugin`, `figma_execute`, dll).
-- Draw.io MCP (`https://mcp.draw.io/mcp`) **tidak** bisa tampil inline di Gemini web — Gemini cuma bisa kasih kode Mermaid/XML-nya, lalu paste manual ke https://app.diagrams.net. Lihat catatan di `docs/SETUP-ID.md`.
 
 ## Lisensi
 

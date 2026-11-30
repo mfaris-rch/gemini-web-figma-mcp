@@ -133,11 +133,3 @@ gemini mcp add -s user -e FIGMA_ACCESS_TOKEN=figd_...
 ```
 
 **Antigravity** — tambah JSON ke `%USERPROFILE%\.gemini\config\mcp_config.json`, dengan `"timeoutSeconds": 300` di server entry. Lihat dokumentasi paket `figma-console-mcp` di npm untuk contoh lengkapnya.
-
-## Catatan soal Draw.io
-
-Draw.io MCP resmi: https://github.com/jgraph/drawio-mcp, endpoint `https://mcp.draw.io/mcp`.
-
-Di Gemini web, connector ini bisa ditambah (tanpa login, tanpa token), tapi **diagram tidak tampil inline** — Gemini hanya menjawab teks seolah-olah diagram sudah muncul. Itu karena Gemini web tidak mendukung rendering MCP Apps draw.io.
-
-Solusi yang jalan: minta Gemini mengeluarkan kode Mermaid / XML-nya, lalu paste manual ke https://app.diagrams.net (Arrange → Insert → Advanced → Mermaid), atau buka file `.drawio` langsung di web.
